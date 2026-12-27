@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  trailingSlash: true,
+  ...(process.env.GITHUB_ACTIONS === "true" ? { basePath: "/portfolio" } : {}),
   turbopack: {
     rules: {
       "*.css": {
